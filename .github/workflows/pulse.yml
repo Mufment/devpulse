@@ -1,0 +1,51 @@
+name: DevPulse
+
+on:
+  schedule:
+    - cron: "23 15 * * *"   # primary run (~10:23 Bogotá/Lima/NY-EST)
+    - cron: "47 22 * * *"   # backup run: only acts if the primary was skipped
+  workflow_dispatch:
+    inputs:
+      commits:
+        description: "Force an exact number of commits (empty = random)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: devpulse
+  cancel-in-progress: false
+
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Random start jitter (organic timing)
+        if: github.event_name == 'schedule'
+        run: sleep $(( RANDOM % 2700 ))
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure commit identity
+        run: |
+          git config user.name  "${{ vars.PULSE_AUTHOR_NAME }}"
+          git config user.email "${{ vars.PULSE_AUTHOR_EMAIL }}"
+
+      - name: Run pipeline
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PULSE_COMMITS: ${{ inputs.commits }}
+          PULSE_MODE: ${{ github.event.schedule == '47 22 * * *' && 'backup' || 'primary' }}
+        run: python scripts/pulse.py
+
+      - name: Push
+        run: |
+          git pull --rebase --autostash
+          git push
