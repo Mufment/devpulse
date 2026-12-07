@@ -1,0 +1,87 @@
+{
+  "source": "github",
+  "language": "C#",
+  "captured_at": "2026-12-07T16:50:13.912397+00:00",
+  "items": [
+    {
+      "repo": "Garume/MeatMotion",
+      "url": "https://github.com/Garume/MeatMotion",
+      "stars": 154,
+      "forks": 3,
+      "description": "Fast, seekable tweens and sequences for Unity 6.3+, with a LitMotion-compatible API. Open source, MIT.",
+      "language": "C#"
+    },
+    {
+      "repo": "cjakey188-sketch/CCMonitor",
+      "url": "https://github.com/cjakey188-sketch/CCMonitor",
+      "stars": 146,
+      "forks": 17,
+      "description": "面向 Claude Code CLI 开发者的原生防漏哨兵与 IP 纯净度检测面板（macOS Liquid Glass & Windows）| Native anti-leak sentinel, IP     purity & STUN/DNS audit, and process kill-switch for Claude Code CLI.",
+      "language": "C#"
+    },
+    {
+      "repo": "shanselman/opencalendarcompanion",
+      "url": "https://github.com/shanselman/opencalendarcompanion",
+      "stars": 138,
+      "forks": 18,
+      "description": "An open-source homage to the Microsoft 365 Calendar companion: a tiny read-only taskbar calendar with Join buttons",
+      "language": "C#"
+    },
+    {
+      "repo": "sustawsenttechnologies/.code",
+      "url": "https://github.com/sustawsenttechnologies/.code",
+      "stars": 123,
+      "forks": 47,
+      "description": ".code 18 (2018) is a complete development environment for Windows. Write, build, run and package applications in 16 languages from one IDE, with native compilers, a professional code editor, managed t",
+      "language": "C#"
+    },
+    {
+      "repo": "isaac-btw/AmericasLauncher-linux",
+      "url": "https://github.com/isaac-btw/AmericasLauncher-linux",
+      "stars": 94,
+      "forks": 7,
+      "description": "Americas Launcher Linux ",
+      "language": "C#"
+    },
+    {
+      "repo": "Haoo-7/BD2VoiceRestore",
+      "url": "https://github.com/Haoo-7/BD2VoiceRestore",
+      "stars": 66,
+      "forks": 3,
+      "description": "Brown Dust 2 (3.5th Anniversary PC Client) BepInEx 5 plugin to restore original voices while keeping R18 visuals, with native in-game Settings UI switcher.",
+      "language": "C#"
+    },
+    {
+      "repo": "PiloTDredd/DreddZapret",
+      "url": "https://github.com/PiloTDredd/DreddZapret",
+      "stars": 56,
+      "forks": 1,
+      "description": "Discord и YouTube без танцев с бубном — GUI для zapret-discord-youtube в одну кнопку",
+      "language": "C#"
+    },
+    {
+      "repo": "Mazeaaa/uu-remote-patch",
+      "url": "https://github.com/Mazeaaa/uu-remote-patch",
+      "stars": 46,
+      "forks": 24,
+      "description": "Remove forced update and block silent upgrade for NetEase UU Remote (GameViewer) on Windows",
+      "language": "C#"
+    },
+    {
+      "repo": "mywen35-beep/XXB",
+      "url": "https://github.com/mywen35-beep/XXB",
+      "stars": 43,
+      "forks": 3,
+      "description": "《星布谷地》辅助工具：自动钓鱼、生物识别与统计、花朵杂交模拟...",
+      "language": "C#"
+    },
+    {
+      "repo": "soniciso1/CivSwitchFS-kaiHEN-Safe-Edition",
+      "url": "https://github.com/soniciso1/CivSwitchFS-kaiHEN-Safe-Edition",
+      "stars": 39,
+      "forks": 1,
+      "description": "One-click Windows installer for CivSwitchFS-kaiHEN: ESP32 feeder firmware, SD card writer, Pico flasher",
+      "language": "C#"
+    }
+  ]
+}
