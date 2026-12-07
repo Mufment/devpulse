@@ -100,11 +100,71 @@ def human(n: int) -> str:
     return f"{n / 1000:.1f}k" if n >= 1000 else str(n)
 
 
+# ----------------------------------------------------------------------------- contribution art
+# 5x7 bitmap font. Rows = Sunday..Saturday (top to bottom on the GitHub graph).
+FONT = {
+    "M": ["X...X", "XX.XX", "X.X.X", "X.X.X", "X...X", "X...X", "X...X"],
+    "U": ["X...X", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."],
+    "F": ["XXXXX", "X....", "X....", "XXXX.", "X....", "X....", "X...."],
+    "E": ["XXXXX", "X....", "X....", "XXXX.", "X....", "X....", "XXXXX"],
+    "N": ["X...X", "XX..X", "XX..X", "X.X.X", "X..XX", "X..XX", "X...X"],
+    "T": ["XXXXX", "..X..", "..X..", "..X..", "..X..", "..X..", "..X.."],
+}
+ART_TEXT = "MUFMENT"
+ART_START = dt.date(2027, 2, 7)       # a Sunday -> centered in the 2027 year view
+QUIET_UNTIL = dt.date(2027, 12, 31)   # keep background calm so the text stays readable
+ART_ON = (17, 22)                     # commits on "ink" days  -> darkest green
+ART_OFF = (1, 2)                      # commits on background  -> lightest green
+
+
+def art_columns() -> list[str]:
+    """Return the banner as a list of 7-char columns ('X' = ink)."""
+    cols: list[str] = []
+    for idx, ch in enumerate(ART_TEXT):
+        glyph = FONT[ch]
+        for c in range(len(glyph[0])):
+            cols.append("".join(glyph[r][c] for r in range(7)))
+        if idx < len(ART_TEXT) - 1:
+            cols.append("." * 7)
+    return cols
+
+
+def art_cell(day: dt.date):
+    """True = ink, False = background inside banner, None = outside banner."""
+    cols = art_columns()
+    offset = (day - ART_START).days
+    if offset < 0:
+        return None
+    col = offset // 7
+    if col >= len(cols):
+        return None
+    row = (day.weekday() + 1) % 7  # Sunday=0 ... Saturday=6
+    return cols[col][row] == "X"
+
+
+def preview(year: int = 2027) -> None:
+    start = dt.date(year, 1, 1)
+    start -= dt.timedelta(days=(start.weekday() + 1) % 7)  # back to Sunday
+    end = dt.date(year, 12, 31)
+    weeks = (end - start).days // 7 + 1
+    for row in range(7):
+        line = ""
+        for w in range(weeks):
+            d = start + dt.timedelta(days=w * 7 + row)
+            line += "#" if art_cell(d) else ("." if d.year == year else " ")
+        print(line)
+
+
 def daily_target() -> int:
     """Weighted random number of commits -> varied green intensity."""
     forced = os.getenv("PULSE_COMMITS", "").strip()
     if forced.isdigit() and int(forced) > 0:
         return int(forced)
+    cell = art_cell(TODAY)
+    if cell is True:
+        return rng.randint(*ART_ON)
+    if cell is False or TODAY <= QUIET_UNTIL:
+        return rng.randint(*ART_OFF)
     weekend = TODAY.weekday() >= 5
     buckets = (
         [((1, 2), 55), ((3, 5), 30), ((6, 9), 12), ((10, 15), 3)]
@@ -176,6 +236,29 @@ def devto_stage(tag: str | None):
         write_json(path, {"source": "dev.to", "tag": tag, "captured_at": NOW.isoformat(), "items": items})
         return [path], f"data(devto): {rng.choice(VERBS)} #{name} articles"
     return run
+
+
+def health_stage():
+    """Probe source latency. Repeatable filler that guarantees the daily target."""
+    targets = {
+        "hackernews": "https://hacker-news.firebaseio.com/v0/maxitem.json",
+        "github": "https://api.github.com/rate_limit",
+        "devto": "https://dev.to/api/tags?per_page=1",
+    }
+    name, url = rng.choice(list(targets.items()))
+    t0 = time.perf_counter()
+    try:
+        http_json(url, github=name == "github")
+        ok = True
+    except Exception:
+        ok = False
+    ms = round((time.perf_counter() - t0) * 1000)
+    path = DAY_DIR / "health.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"at": dt.datetime.now(dt.timezone.utc).isoformat(), "source": name,
+                             "ok": ok, "latency_ms": ms}) + "\n")
+    return [path], f"chore(health): probe {name} ({'up' if ok else 'down'}, {ms} ms)"
 
 
 def day_dirs() -> list[Path]:
@@ -280,6 +363,9 @@ def readme_stage():
 
 # ----------------------------------------------------------------------------- main
 def main() -> int:
+    if "--preview" in sys.argv:
+        preview()
+        return 0
     if MODE == "backup" and DAY_DIR.exists() and any(DAY_DIR.glob("*.json")):
         print(f"Backup run: {TODAY} already has a pulse. Nothing to do.")
         return 0
@@ -313,6 +399,14 @@ def main() -> int:
             print(f"  skipped stage: {exc}")
             continue
         if commit(paths, msg):
+            done += 1
+            pause()
+
+    # If sources failed, top up with health probes so the daily count is exact.
+    attempts = 0
+    while done < budget and attempts < budget * 3:
+        attempts += 1
+        if commit(*health_stage()):
             done += 1
             pause()
 
