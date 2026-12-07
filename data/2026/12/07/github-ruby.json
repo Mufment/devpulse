@@ -1,0 +1,87 @@
+{
+  "source": "github",
+  "language": "Ruby",
+  "captured_at": "2026-12-07T16:50:13.912397+00:00",
+  "items": [
+    {
+      "repo": "yaojingang/aihaosou",
+      "url": "https://github.com/yaojingang/aihaosou",
+      "stars": 24,
+      "forks": 12,
+      "description": "可透视的 AI 搜索实验台，展示网页怎么被选中、证据怎么进入回答。",
+      "language": "Ruby"
+    },
+    {
+      "repo": "bodrovis/kawaii_progress",
+      "url": "https://github.com/bodrovis/kawaii_progress",
+      "stars": 9,
+      "forks": 0,
+      "description": "A lightweight, thread-safe progress bar for Ruby",
+      "language": "Ruby"
+    },
+    {
+      "repo": "Anandu-tr/tessa",
+      "url": "https://github.com/Anandu-tr/tessa",
+      "stars": 3,
+      "forks": 0,
+      "description": "Free macOS desktop HUD + notch alerts: system stats, power, dev status and AI coding-agent alerts. Local, no tracking.",
+      "language": "Ruby"
+    },
+    {
+      "repo": "QianyeSu/homebrew-tap",
+      "url": "https://github.com/QianyeSu/homebrew-tap",
+      "stars": 2,
+      "forks": 0,
+      "description": "Official Homebrew tap for WordX",
+      "language": "Ruby"
+    },
+    {
+      "repo": "Fullscript/ltr",
+      "url": "https://github.com/Fullscript/ltr",
+      "stars": 2,
+      "forks": 0,
+      "description": "Learning-to-rank pipelines for search reranking",
+      "language": "Ruby"
+    },
+    {
+      "repo": "bash0C7/rubocop-spinelable",
+      "url": "https://github.com/bash0C7/rubocop-spinelable",
+      "stars": 2,
+      "forks": 0,
+      "description": "Experimental RuboCop plugin that reports Ruby code the Spinel compiler refuses",
+      "language": "Ruby"
+    },
+    {
+      "repo": "WooDPlank06/homebrew-Mallow-for-DVHE",
+      "url": "https://github.com/WooDPlank06/homebrew-Mallow-for-DVHE",
+      "stars": 2,
+      "forks": 0,
+      "description": "homebrew version of better-portal-dvhe",
+      "language": "Ruby"
+    },
+    {
+      "repo": "Arean82/redmine_admin_cards",
+      "url": "https://github.com/Arean82/redmine_admin_cards",
+      "stars": 2,
+      "forks": 0,
+      "description": "",
+      "language": "Ruby"
+    },
+    {
+      "repo": "dblock/frontrun-rb",
+      "url": "https://github.com/dblock/frontrun-rb",
+      "stars": 2,
+      "forks": 0,
+      "description": "Run the tests most likely to fail first, based on code changes and recent failures.",
+      "language": "Ruby"
+    },
+    {
+      "repo": "rickbarrette/redmine_chat",
+      "url": "https://github.com/rickbarrette/redmine_chat",
+      "stars": 1,
+      "forks": 0,
+      "description": "",
+      "language": "Ruby"
+    }
+  ]
+}
