@@ -1,0 +1,137 @@
+{
+  "source": "dev.to",
+  "tag": "devops",
+  "captured_at": "2026-12-07T16:50:13.912397+00:00",
+  "items": [
+    {
+      "title": "My read-only AI agent found 3 AWS root causes in seconds. Then I learned why it was never wrong.",
+      "url": "https://dev.to/aws-builders/my-read-only-ai-agent-found-3-aws-root-causes-in-seconds-then-i-learned-why-it-was-never-wrong-1odd",
+      "reactions": 67,
+      "comments": 50,
+      "author": "sarvar_04",
+      "tags": [
+        "ai",
+        "aws",
+        "devops",
+        "discuss"
+      ]
+    },
+    {
+      "title": "Cloud SQL disaster recovery across regions: one approval, a fence, and what eight failovers taught us",
+      "url": "https://dev.to/gde/cloud-sql-disaster-recovery-across-regions-one-approval-a-fence-and-what-eight-failovers-taught-222f",
+      "reactions": 21,
+      "comments": 6,
+      "author": "migas_moreno",
+      "tags": [
+        "googlecloud",
+        "postgres",
+        "devops",
+        "architecture"
+      ]
+    },
+    {
+      "title": "Day 99: One Link Short and a Header I Did Not Send",
+      "url": "https://dev.to/ndcodes/day-99-one-link-short-and-a-header-i-did-not-send-3m4k",
+      "reactions": 28,
+      "comments": 17,
+      "author": "ndcodes",
+      "tags": [
+        "devops",
+        "terraform",
+        "azure",
+        "aws"
+      ]
+    },
+    {
+      "title": "What this week's quantum-safe SSH warning means for my own servers",
+      "url": "https://dev.to/alexgeorgiev17/what-this-weeks-quantum-safe-ssh-warning-means-for-my-own-servers-37h9",
+      "reactions": 16,
+      "comments": 8,
+      "author": "alexgeorgiev17",
+      "tags": [
+        "security",
+        "ssh",
+        "linux",
+        "devops"
+      ]
+    },
+    {
+      "title": "I let my coding agents decide without me, and judged them afterwards",
+      "url": "https://dev.to/dsiacci/i-let-my-coding-agents-decide-without-me-and-judged-them-afterwards-c38",
+      "reactions": 13,
+      "comments": 39,
+      "author": "dsiacci",
+      "tags": [
+        "ai",
+        "agents",
+        "devops",
+        "discuss"
+      ]
+    },
+    {
+      "title": "I swapped nginx for Caddy and lost my access log without noticing",
+      "url": "https://dev.to/alexgeorgiev17/i-swapped-nginx-for-caddy-and-lost-my-access-log-without-noticing-2d94",
+      "reactions": 15,
+      "comments": 16,
+      "author": "alexgeorgiev17",
+      "tags": [
+        "nginx",
+        "caddy",
+        "devops",
+        "networking"
+      ]
+    },
+    {
+      "title": "Day 100: An Alarm With No Subscriber and App Gateway Built in Seconds",
+      "url": "https://dev.to/ndcodes/day-100-an-alarm-with-no-subscriber-and-app-gateway-built-in-seconds-4g6i",
+      "reactions": 39,
+      "comments": 23,
+      "author": "ndcodes",
+      "tags": [
+        "devops",
+        "terraform",
+        "azure",
+        "aws"
+      ]
+    },
+    {
+      "title": "What happens to MongoDB writes when the primary dies",
+      "url": "https://dev.to/alexgeorgiev17/what-happens-to-mongodb-writes-when-the-primary-dies-4c9g",
+      "reactions": 11,
+      "comments": 5,
+      "author": "alexgeorgiev17",
+      "tags": [
+        "mongodb",
+        "database",
+        "devops",
+        "performance"
+      ]
+    },
+    {
+      "title": "GKE across two regions: two failover layers, each with its own job",
+      "url": "https://dev.to/gde/gke-across-two-regions-two-failover-layers-each-with-its-own-job-21km",
+      "reactions": 12,
+      "comments": 0,
+      "author": "migas_moreno",
+      "tags": [
+        "googlecloud",
+        "kubernetes",
+        "devops",
+        "architecture"
+      ]
+    },
+    {
+      "title": "I built a lightweight Coolify-style PaaS: one Go binary, ~200 MB idle, no Postgres to babysit",
+      "url": "https://dev.to/thegdsks/i-built-a-lightweight-coolify-style-paas-one-go-binary-200-mb-idle-no-postgres-to-babysit-5168",
+      "reactions": 10,
+      "comments": 2,
+      "author": "thegdsks",
+      "tags": [
+        "selfhosted",
+        "devops",
+        "opensource",
+        "go"
+      ]
+    }
+  ]
+}
