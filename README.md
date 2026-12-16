@@ -19,7 +19,7 @@ archives every snapshot as versioned data and publishes a fresh digest. Runs on 
 ## Today's Pulse
 
 <!-- PULSE:START -->
-**Last pulse:** 2026-12-15 16:29 UTC · **Streak:** 0 days · **Signals archived:** 40
+**Last pulse:** 2026-12-16 07:30 UTC · **Streak:** 0 days · **Signals archived:** 40
 
 _Collecting signals… next digest soon._
 <!-- PULSE:END -->
